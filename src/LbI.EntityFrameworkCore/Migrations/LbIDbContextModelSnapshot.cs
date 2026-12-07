@@ -2956,6 +2956,9 @@ namespace LbI.Migrations
                     b.Property<decimal>("DueAmount")
                         .HasColumnType("decimal(10, 2)");
 
+                    b.Property<int?>("InitialPaymentStatus")
+                        .HasColumnType("int");
+
                     b.Property<string>("InvoiceNumber")
                         .HasColumnType("nvarchar(max)");
 

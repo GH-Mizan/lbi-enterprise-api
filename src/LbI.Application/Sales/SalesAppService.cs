@@ -9,11 +9,9 @@ using LbI.Enums;
 using LbI.Helpers;
 using LbI.Sales.Dto;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 
 namespace LbI.Sales
@@ -190,6 +188,8 @@ namespace LbI.Sales
             {
                 var sales = await _salesRepo.GetAsync(id.Value);
                 ObjectMapper.Map(input.Sales, sales);
+                sales.InitialPaymentStatus = sales.PaymentStatus;
+
                 await _salesRepo.UpdateAsync(sales);
 
                 var prevSalesDetails = await _salesDetailsRepo.GetAllListAsync(x => x.SaleId == id);
@@ -211,20 +211,40 @@ namespace LbI.Sales
             }
             else
             {
-                var sales = ObjectMapper.Map<Sale>(input.Sales);
-                id = await _salesRepo.InsertAndGetIdAsync(sales);
+                if (await _salesRepo.CountAsync(x => x.InvoiceNumber == input.Sales.InvoiceNumber) > 0)
+                {
+                    throw new UserFriendlyException("দুঃখিত, এই ইনভয়েস নম্বর আগে ব্যবহার হয়ে গেছে. অনুগ্রহপূর্বক পেজ রিলোড করুন.");
+                }               
+                else
+                {
+                    var invoiceSettings = await _lbiSettingsRepo.SingleAsync(x => x.Key == InitialSetupKey.LastSalesInvoiceNumber);
+                    var lastInvoiceNumber = invoiceSettings.Value;
+                    string prefix = lastInvoiceNumber.Substring(0, 1);
+                    var parsedInvoiceNumber = Convert.ToInt32(lastInvoiceNumber.Remove(0, 1));
+                    var invoiceNumber = prefix + (parsedInvoiceNumber + 1).ToString().PadLeft(5, '0');
 
-                await InsertSalesDetails(input.SalesDetails, id.Value, input.Sales.StockPointId);
-                input.DueReceived.SalesId = id.Value;
-                await InsertDueReceivedAsync(input.DueReceived);
+                    input.Sales.InvoiceNumber = invoiceNumber;
+                    var sales = ObjectMapper.Map<Sale>(input.Sales);
+                    sales.InitialPaymentStatus = sales.PaymentStatus;
 
-                var invoiceSettings = await _lbiSettingsRepo.SingleAsync(x => x.Key == InitialSetupKey.LastSalesInvoiceNumber);
-                var lastInvoiceNumber = invoiceSettings.Value;
-                string prefix = lastInvoiceNumber.Substring(0, 1);
-                var parsedInvoiceNumber = Convert.ToInt32(lastInvoiceNumber.Remove(0, 1));
 
-                invoiceSettings.Value = prefix + (parsedInvoiceNumber + 1).ToString().PadLeft(5, '0');
-                await _lbiSettingsRepo.UpdateAsync(invoiceSettings);
+                    if (!sales.CreatorUserId.HasValue)
+                    {
+                        throw new UserFriendlyException("দুঃখিত, কোনো কারণে User Missing হয়েছে. অনুগ্রহপূর্বক logout হয়ে আবার নতুন করে signin করুন.");
+                    }
+                    else
+                    {
+                        id = await _salesRepo.InsertAndGetIdAsync(sales);
+
+                        await InsertSalesDetails(input.SalesDetails, id.Value, input.Sales.StockPointId);
+                        input.DueReceived.SalesId = id.Value;
+                        await InsertDueReceivedAsync(input.DueReceived);
+
+                        invoiceSettings.Value = invoiceNumber;
+                        await _lbiSettingsRepo.UpdateAsync(invoiceSettings);
+                    }
+                        
+                }
             }
 
             return id.Value;
@@ -544,12 +564,15 @@ namespace LbI.Sales
                     CustomerId = s.CustomerId,
                     CustomerName = s.CustomerName,
                     InvoiceNo = !string.IsNullOrEmpty(s.ReferenceNumber) ? s.ReferenceNumber : s.InvoiceNumber,
-                    PaymentStatus = s.PaymentStatus,
-                    PaymentStatusText = s.PaymentStatus.DisplayName(),
+                    //InitialPaymentStatus = s.InitialPaymentStatus,
+                    //PaymentStatus = s.PaymentStatus,
+                    //PaymentStatusText = s.PaymentStatus.DisplayName(),
                     NetAmount = s.NetAmount,
                     PaidAmount = s.PaidAmount,
                     DueAmount = s.DueAmount
                 };
+                item.PaymentStatus = s.InitialPaymentStatus.HasValue ? s.InitialPaymentStatus.Value : s.PaymentStatus;
+                item.PaymentStatusText = item.PaymentStatus.DisplayName();
 
                 foreach (var product in products)
                 {

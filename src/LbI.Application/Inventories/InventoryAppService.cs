@@ -8,7 +8,6 @@ using LbI.Inventories.Dto;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security.Cryptography.X509Certificates;
 using System.Threading.Tasks;
 
 namespace LbI.Inventories
@@ -21,13 +20,17 @@ namespace LbI.Inventories
         private readonly IRepository<StockPoint> _stockPointRepo;
         private readonly IRepository<ProductTransfer> _productTransfersRepo;
         private readonly IRepository<VirtualInventory> _virtualInventoryRepo;
+        private readonly IRepository<Purchase> _purchaseRepo;
+        private readonly IRepository<PurchaseDetail> _purchaseDetailsRepo;
         public InventoryAppService(
             IRepository<Inventory> inventoryRepo,
             IRepository<StockPoint> stockPointRepo,
             IRepository<ProductTransfer> productTransfersRepo,
             IRepository<Product> productRepo,
             IRepository<VirtualItem> virtualItemRepo,
-            IRepository<VirtualInventory> virtualInventoryRepo)
+            IRepository<VirtualInventory> virtualInventoryRepo,
+            IRepository<Purchase> purchaseRepo,
+            IRepository<PurchaseDetail> purchaseDetailsRepo)
         {
             _inventoryRepo = inventoryRepo;
             _stockPointRepo = stockPointRepo;
@@ -35,6 +38,8 @@ namespace LbI.Inventories
             _productRepo = productRepo;
             _virtualItemRepo = virtualItemRepo;
             _virtualInventoryRepo = virtualInventoryRepo;
+            _purchaseRepo = purchaseRepo;
+            _purchaseDetailsRepo = purchaseDetailsRepo;
         }
 
         public async Task<List<InventoryOutputDto>> GetInventoriesAsync(string damadged)
@@ -327,6 +332,63 @@ namespace LbI.Inventories
             }
 
             return output;
+        }
+
+        [UnitOfWork]
+        public async Task MergeInventoryProdutAsync(MergeInventroyProductDto input)
+        {
+            var totalPrice = input.Quantity * input.Price;
+            var purchase = new Purchase()
+            {
+                Date = input.Date,
+                InvoiceNumber = input.InvoiceNumber,
+                SupplierId = input.SupplierId,
+                TotalAmount = totalPrice,
+                Discount = 0,
+                NetAmount = totalPrice,
+                PaidAmount = totalPrice,
+                DueAmount = 0,
+                PaymentStatus = PaymentStatus.Paid,
+                StockPointId = input.StockPointId,
+                PurchaseBy = input.PurchaseById,
+                Remarks = input.Remarks
+            };
+
+            var id = await _purchaseRepo.InsertAndGetIdAsync(purchase);
+
+            var purchaseDetails = new PurchaseDetail()
+            {
+                PurchaseId = id,
+                ProductId = input.ProductId,
+                ProductName = (await _productRepo.GetAsync(input.ProductId)).Name,
+                UnitPrice = input.Price,
+                Quantity = input.Quantity,
+                TotalPrice = totalPrice
+            };
+            await _purchaseDetailsRepo.InsertAsync(purchaseDetails);
+
+
+            var inventory = await _inventoryRepo.FirstOrDefaultAsync(f => f.ProductId == input.ProductId && f.StockPointId == input.StockPointId);
+            if (inventory != null)
+            {
+                inventory.StockQty += input.Quantity;
+                await _inventoryRepo.UpdateAsync(inventory);
+            }
+            else
+            {
+                inventory = new Inventory()
+                {
+                    ProductId = input.ProductId,
+                    StockPointId = input.StockPointId,
+                    StockQty = input.Quantity,
+                };
+                await _inventoryRepo.InsertAsync(inventory);
+            }
+        }
+
+        public async Task<bool> CheckInvoiceExistsAsync(string invoiceNumber)
+        {
+           return await _purchaseRepo.FirstOrDefaultAsync(f=> f.InvoiceNumber == invoiceNumber) != null;
         }
     }
 }

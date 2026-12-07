@@ -41,6 +41,7 @@ namespace LbI.Sales.Dto
         public decimal CashCollection { get; set; }
         public decimal DueCollection { get; set; }
         public PaymentStatus PaymentStatus { get; set; }
+        //public PaymentStatus? InitialPaymentStatus { get; set; }
         public string PaymentStatusText { get; set; }
     }
 }

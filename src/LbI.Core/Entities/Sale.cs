@@ -23,6 +23,7 @@ namespace LbI.Entities
         [Column(TypeName = "decimal(10, 2)")]
         public decimal DueAmount { get; set; }
         public PaymentStatus PaymentStatus { get; set; }
+        public PaymentStatus? InitialPaymentStatus { get; set; }
         public int StockPointId { get; set; }
         public int SalesBy { get; set; }
         public string Remarks { get; set; }
