@@ -4,6 +4,7 @@ using Abp.Domain.Uow;
 using Abp.EntityFrameworkCore.Repositories;
 using Abp.UI;
 using LbI.Authorization.Users;
+using LbI.DailyCashes.Dto;
 using LbI.Entities;
 using LbI.Enums;
 using LbI.Helpers;
@@ -25,8 +26,8 @@ namespace LbI.Sales
         private readonly IRepository<Product> _productRepo;
         private readonly IRepository<StockPoint> _vehicleRepo;
         private readonly IRepository<LbiSetting> _lbiSettingsRepo;
-        private readonly IRepository<PurchaseDetail> _purchaseDetailsRepo;
-        private readonly IRepository<Customer> _customerRepo;
+            private readonly IRepository<PurchaseDetail> _purchaseDetailsRepo;
+            private readonly IRepository<Customer> _customerRepo;
         private readonly IRepository<Employee> _employeeRepo;
         private readonly IRepository<User, long> _userRepository;
         public SalesAppService(
@@ -502,6 +503,8 @@ namespace LbI.Sales
                 PrevBalance = prevDueBalance
             };
         }
+
+       
 
         public async Task<DailySalesReportDto> GetDailySalesReportAsync(DateTime date)
         {
