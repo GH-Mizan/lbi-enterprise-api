@@ -22,6 +22,7 @@ public static class PermissionNames
     public const string Pages_StockPoint_Edit = "Pages.StockPoint.Edit";
     public const string Pages_Salary = "Pages.Salary";
     public const string Pages_SalaryAdvance = "Pages.SalaryAdvance";
+    public const string Pages_AccountsLedger = "Pages.AccountsLedger";
 
     public const string Reports_SaleCollectionDueReport = "Reports.SaleCollectionDue";
     public const string Reports_DailyPurchaseReport = "Reports.DailyPurchase";

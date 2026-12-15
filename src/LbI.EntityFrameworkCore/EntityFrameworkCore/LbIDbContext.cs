@@ -56,10 +56,10 @@ public class LbIDbContext : AbpZeroDbContext<Tenant, Role, User, LbIDbContext>
     public DbSet<DailyCashAdvanceDetail> DailyCashAdvanceDetails { get; set; }
     public DbSet<DailyCashDayEndDetail> DailyCashDayEndDetails { get; set; }
 
-    
-
     public DbSet<ManualDailyCash> ManualDailyCashes { get; set; }
     public DbSet<ManualDailyCashIncomeDetail> ManualDailyCashIncomeDetails { get; set; }
     public DbSet<ManualDailyCashExpenseDetail> ManualDailyCashExpenseDetails { get; set; }
+
+    public DbSet<SalaryBreakdown> SalaryBreakdowns { get; set; }
 
 }

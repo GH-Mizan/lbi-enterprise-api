@@ -142,7 +142,8 @@
 	<text name="MonthlySalesRankingReport">Monthly Sales Ranking Report</text>
 	<text name="SalesInvoiceReport">Sales Invoice Report</text>
     <text name="BuySaleDiff">Purchase And Sale Difference</text>
-	  <text name="Salary">Salary</text>
-	  <text name="SalaryAdvance">Salary Advance</text>
+	<text name="Salary">Salary</text>
+	<text name="SalaryAdvance">Salary Advance</text>
+	<text name="AccountsLedger">Accounts Ledger</text>
   </texts>
 </localizationDictionary>

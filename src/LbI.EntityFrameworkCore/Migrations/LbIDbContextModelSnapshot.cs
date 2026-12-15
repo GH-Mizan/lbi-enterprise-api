@@ -3089,6 +3089,145 @@ namespace LbI.Migrations
                     b.ToTable("SalaryAdvanceHistories");
                 });
 
+            modelBuilder.Entity("LbI.Entities.SalaryBreakdown", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int?>("Day1")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day10")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day11")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day12")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day13")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day14")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day15")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day16")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day17")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day18")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day19")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day2")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day20")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day21")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day22")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day23")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day24")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day25")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day26")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day27")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day28")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day29")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day3")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day30")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day31")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day4")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day5")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day6")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day7")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day8")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Day9")
+                        .HasColumnType("int");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EmployeeId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Month")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Total")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SalaryBreakdowns");
+                });
+
             modelBuilder.Entity("LbI.Entities.Sale", b =>
                 {
                     b.Property<int>("Id")

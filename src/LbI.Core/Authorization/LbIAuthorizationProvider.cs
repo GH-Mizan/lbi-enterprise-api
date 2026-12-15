@@ -26,6 +26,7 @@ public class LbIAuthorizationProvider : AuthorizationProvider
         context.CreatePermission(PermissionNames.Pages_StockPoint_Edit, L("StockPointEdit"));
         context.CreatePermission(PermissionNames.Pages_Salary, L("Salary"));
         context.CreatePermission(PermissionNames.Pages_SalaryAdvance, L("SalaryAdvance"));
+        context.CreatePermission(PermissionNames.Pages_AccountsLedger, L("AccountsLedger"));
 
         context.CreatePermission(PermissionNames.Reports_SaleCollectionDueReport, L("SaleCollectionDueReport"));
         context.CreatePermission(PermissionNames.Reports_DailyPurchaseReport, L("DailyPurchaseReport"));

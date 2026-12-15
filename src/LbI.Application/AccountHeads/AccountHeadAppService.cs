@@ -64,15 +64,17 @@ namespace LbI.AccountHeads
             await _accountHeadRepository.DeleteAsync(customer);
         }
 
-        public async Task<List<ComboboxItemDto>> GetAccountHeadSelectListAsync(AccountHeadType type)
+        public async Task<List<ComboboxItemDto>> GetAccountHeadSelectListAsync(AccountHeadType type, int? parentId)
         {
-            var heads = await _accountHeadRepository.GetAllListAsync(x => x.Type == type);
+            var heads = await _accountHeadRepository.GetAllListAsync(x => x.Type == type && (parentId == null || x.ParentHead == (ParentAccountHead)parentId.Value));
             return heads.Select(s => new ComboboxItemDto()
             {
                 Value = s.Id.ToString(),
-                DisplayText = $"{s.Name} ({s.ParentHead.DisplayName()}) "
+                //DisplayText = $"{s.Name} ({s.ParentHead.DisplayName()}) "
+                DisplayText = s.Name
             }).OrderBy(o => o.DisplayText).ToList();
         }
+
         public List<ComboboxItemDto> GetAccountHeadTypeSelectListAsync()
         {
             var output = ((AccountHeadType[])Enum.GetValues(typeof(AccountHeadType))).Select(c => new ComboboxItemDto() { Value = ((int)c).ToString(), DisplayText = c.DisplayName() }).ToList();

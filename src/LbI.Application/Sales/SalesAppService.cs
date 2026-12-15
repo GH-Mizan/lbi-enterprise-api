@@ -2,6 +2,7 @@
 using Abp.Domain.Repositories;
 using Abp.Domain.Uow;
 using Abp.EntityFrameworkCore.Repositories;
+using Abp.Runtime.Session;
 using Abp.UI;
 using LbI.Authorization.Users;
 using LbI.DailyCashes.Dto;
@@ -231,20 +232,22 @@ namespace LbI.Sales
 
                     if (!sales.CreatorUserId.HasValue)
                     {
-                        throw new UserFriendlyException("দুঃখিত, কোনো কারণে User Missing হয়েছে. অনুগ্রহপূর্বক logout হয়ে আবার নতুন করে signin করুন.");
+                        sales.CreatorUserId = AbpSession.GetUserId();
+                        //throw new UserFriendlyException("দুঃখিত, কোনো কারণে User Missing হয়েছে. অনুগ্রহপূর্বক logout হয়ে আবার নতুন করে signin করুন.");
                     }
-                    else
-                    {
-                        id = await _salesRepo.InsertAndGetIdAsync(sales);
-
-                        await InsertSalesDetails(input.SalesDetails, id.Value, input.Sales.StockPointId);
-                        input.DueReceived.SalesId = id.Value;
-                        await InsertDueReceivedAsync(input.DueReceived);
-
-                        invoiceSettings.Value = invoiceNumber;
-                        await _lbiSettingsRepo.UpdateAsync(invoiceSettings);
-                    }
+                    //else
+                    //{
                         
+                    //}
+                    id = await _salesRepo.InsertAndGetIdAsync(sales);
+
+                    await InsertSalesDetails(input.SalesDetails, id.Value, input.Sales.StockPointId);
+                    input.DueReceived.SalesId = id.Value;
+                    await InsertDueReceivedAsync(input.DueReceived);
+
+                    invoiceSettings.Value = invoiceNumber;
+                    await _lbiSettingsRepo.UpdateAsync(invoiceSettings);
+
                 }
             }
 

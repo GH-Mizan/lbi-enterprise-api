@@ -59,7 +59,7 @@ namespace LbI.ManualDailyCashes
             if (!id.HasValue)
             {
                 var date = await GetLastEntryDateAsync();
-                date = date.HasValue ? date.Value.AddDays(1) : new DateTime(2026, 8, 1);
+                date = date.HasValue ? date.Value.AddDays(1) : new DateTime(2026, 12, 1);
                 var lastDayBalance = (await _dailyCashRepo.FirstOrDefaultAsync(f => f.Date == date.Value.AddDays(-1)))?.Balance ?? 0;
                 var incomeDetails = await GetCustomersIncomeRecordsAsync(date.Value);
                 incomeDetails.Add(new ManualDailyCashIncomeDetailsDto()

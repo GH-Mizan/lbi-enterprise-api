@@ -260,5 +260,13 @@ namespace LbI.Salaries
             await _salaryAdvanceHistoryRepository.InsertAsync(salaryAdvanceHistory);
 
         }
+
+        public async Task CreateUpdateSalaryBreakdownAsync(List<SalaryBreakdownDto> salaryBreakdowns)
+        {
+            foreach (var sb in salaryBreakdowns) 
+            { 
+
+            }
+        }
     }
 }

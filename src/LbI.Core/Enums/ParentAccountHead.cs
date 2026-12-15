@@ -4,22 +4,42 @@ namespace LbI.Enums
 {
     public enum ParentAccountHead
     {
-        Collection = 1,
-        Loan,
-        [Description("Others Income")]
-        OthersIncome,
+        [Description("Cylinder Upkeep & Coating")]
+        CylinderUpkeepCoating= 1,
+        [Description("Vehicle Upkeep & Paper Update")]
+        VehicleUpkeepPaperUpdate,
+        [Description("Monthly Expense & Bills")]
+        MonthlyExpenseBills,
+        [Description("Medical Gas")]
+        MedicalGas,
         [Description("Major Expense")]
         MajorExpense,
-        [Description("Administrative Expense")]
-        AdministrativeExpense,
-        [Description("Delivery Expense")]
-        DeliveryExpense,
-        [Description("Cylinder Preparation Expense")]
-        CylinderPreparationExpense, 
-        [Description("Vehicle Expense")]
-        VehicleExpense,
-        [Description("Balance B/D")]
-        BalanceBD
+        [Description("Miscellaneous Income")]
+        MiscellaneousIncome,
+        [Description("Overtime")]
+        Overtime, 
+        [Description("Vehicle Rent")]
+        VehicleRent,
+        [Description("Mobile Recharge")]
+        MobileRecharge,
+        [Description("Miscellaneous Expense")]
+        MiscellaneousExpense,
+        [Description("Printing & Stationary")]
+        PrintingStationary,
+        [Description("Conveyance")]
+        Conveyance,
+        [Description("Food Allowance & Entertainment")]
+        FoodAllowanceEntertainment,
+        [Description("Tips & Rush Charge")]
+        TipsRushCharge,
+        [Description("Fuel Expense")]
+        FuelExpense,
+        [Description("Toll (Flyover & Bridge)")]
+        TollFlyoverBridge,
+        [Description("Plant Tips")]
+        PlantTips,
+        [Description("Traffic Rush Charge & Lawsuit")]
+        TrafficRushChargeLawsuit
 
     }
 }
