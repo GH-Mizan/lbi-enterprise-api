@@ -1,11 +1,23 @@
-﻿namespace LbI.Salaries.Dto
+﻿using System.Collections.Generic;
+
+namespace LbI.Salaries.Dto
 {
     public class SalaryBreakdownDto
     {
-        public int EmployeeId { get; set; }
-        public int Name { get; set; }
+        public int Id { get; set; }
         public int Month { get; set; }
         public int Year { get; set; }
+        public int GrandTotal { get; set; }
+        public string Remarks { get; set; }
+        public List<SalaryBreakdownDetailsDto> Details { get; set; }
+    }
+
+    public class SalaryBreakdownDetailsDto()
+    {
+        public int SerialNo { get; set; }
+        public int? SalaryBreakdownId { get; set; }
+        public int EmployeeId { get; set; }
+        public string EmployeeName { get; set; }
         public int? Day1 { get; set; }
         public int? Day2 { get; set; }
         public int? Day3 { get; set; }

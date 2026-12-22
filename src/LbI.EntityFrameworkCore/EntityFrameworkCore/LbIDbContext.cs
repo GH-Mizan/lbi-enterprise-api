@@ -61,5 +61,10 @@ public class LbIDbContext : AbpZeroDbContext<Tenant, Role, User, LbIDbContext>
     public DbSet<ManualDailyCashExpenseDetail> ManualDailyCashExpenseDetails { get; set; }
 
     public DbSet<SalaryBreakdown> SalaryBreakdowns { get; set; }
+    public DbSet<SalaryBreakdownDetails> SalaryBreakdownDetails { get; set; }
+    public DbSet<CurrentSalary> CurrentSalaries { get; set; }
+    public DbSet<CurrentSalaryHistory> CurrentSalaryHistories { get; set; }
+    public DbSet<SalaryMaster> SalaryMasters { get; set; }
+    public DbSet<SalaryDetails> SalaryDetails { get; set; }
 
 }

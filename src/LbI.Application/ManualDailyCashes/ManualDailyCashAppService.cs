@@ -235,5 +235,19 @@ namespace LbI.ManualDailyCashes
             await _expenseDetailsRepository.BatchDeleteAsync(x => x.ManualDailyCashId == id);
         }
 
+        public async Task<List<EmployeePaidSalaryDto>> GetEmployeesPaidSalaryInfoAsync(int month, int year)
+        {
+            var dailyCashIds = (await _dailyCashRepo.GetAllAsync()).Where(f=> f.Date.Year == year && f.Date.Month == month).Select(s=> s.Id).ToList();
+            if (!dailyCashIds.Any()) return new List<EmployeePaidSalaryDto>();
+
+            return (await _expenseDetailsRepository.GetAllAsync()).Where(x => dailyCashIds.Contains(x.ManualDailyCashId) && x.Type == "SALARY")
+                .GroupBy(e => e.ExpenseId)
+                .Select(g => new EmployeePaidSalaryDto()
+            {
+                EmployeeId = g.First().ExpenseId,
+                TotalPaid = g.Sum(s=> s.Amount)
+            }).ToList();
+        }
+
     }
 }
