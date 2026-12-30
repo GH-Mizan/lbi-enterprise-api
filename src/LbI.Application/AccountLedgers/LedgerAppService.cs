@@ -1,5 +1,4 @@
 ﻿using Abp.Domain.Repositories;
-using LbI.AccountHeads.Dto;
 using LbI.AccountLedgers.Dto;
 using LbI.Entities;
 using LbI.Enums;
@@ -7,7 +6,6 @@ using LbI.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace LbI.AccountLedgers
@@ -19,12 +17,14 @@ namespace LbI.AccountLedgers
         private readonly IRepository<ManualDailyCashExpenseDetail> _dailyCashExpenseRepository;
         private readonly IRepository<AccountHead> _accountHeadRepository;
         private readonly IRepository<Customer> _customerRepository;
+        private readonly IRepository<Employee> _employeeRepository;
         public LedgerAppService(
             IRepository<ManualDailyCash> dailyCashRepository,
             IRepository<ManualDailyCashIncomeDetail> dailyCashIncomeRepository,
             IRepository<ManualDailyCashExpenseDetail> dailyCashExpenseRepository,
             IRepository<AccountHead> accountHeadRepository,
-            IRepository<Customer> customerRepository
+            IRepository<Customer> customerRepository,
+            IRepository<Employee> employeeRepository
             )
         {
             _dailyCashRepository = dailyCashRepository;
@@ -32,6 +32,7 @@ namespace LbI.AccountLedgers
             _dailyCashExpenseRepository = dailyCashExpenseRepository;
             _accountHeadRepository = accountHeadRepository;
             _customerRepository = customerRepository;
+            _employeeRepository = employeeRepository;
         }
 
         public async Task<List<AccountLedgerOutputDto>> GetAccountLedgersAsync(AccountLedgerInputDto input)
@@ -169,17 +170,35 @@ namespace LbI.AccountLedgers
                     acconHeadsQuery = acconHeadsQuery.Where(x => input.ChildIds.Contains(x.Id)).AsQueryable();
                 }
 
-                var data = (from ex in await _dailyCashExpenseRepository.GetAllAsync()
-                         join dc in await _dailyCashRepository.GetAllAsync() on ex.ManualDailyCashId equals dc.Id
-                         join ah in acconHeadsQuery on ex.ExpenseId equals ah.Id
-                         where ex.Type == "EXPENSE"
-                         select new
-                         {
-                             ah.ParentHead,
-                             HeadId = ex.ExpenseId,
-                             ah.Name,
-                             ex.Amount
-                         }).ToList();
+                var mainData = (from ex in await _dailyCashExpenseRepository.GetAllAsync()
+                                join dc in await _dailyCashRepository.GetAllAsync() on ex.ManualDailyCashId equals dc.Id
+                                where dailyCashIds.Contains(dc.Id)
+                                select new
+                                {
+                                    ex.ExpenseId,
+                                    ex.Type,
+                                    ex.Amount
+                                }).AsQueryable();
+
+                var data = (from main in mainData
+                            join ah in acconHeadsQuery on main.ExpenseId equals ah.Id
+                            where main.Type == "EXPENSE"
+                            select new
+                            {
+                                ah.ParentHead,
+                                HeadId = main.ExpenseId,
+                                ah.Name,
+                                main.Amount
+                            }).ToList();
+                var salary = (from main in mainData
+                              join em in await _employeeRepository.GetAllAsync() on main.ExpenseId equals em.Id
+                              where main.Type == "SALARY"
+                              select new
+                              {
+                                  em.Name,
+                                  HeadId = main.ExpenseId,
+                                  main.Amount
+                              }).ToList();
 
                 if (input.Type == "PARENT")
                 {
@@ -190,6 +209,13 @@ namespace LbI.AccountLedgers
                                   ParentId = g.First().ParentHead,
                                   Amount = g.Sum(x => x.Amount)
                               }).ToList();
+
+                    output.Add(new AccountLedgerSummaryOutputDto()
+                    {
+                        ParentHead = "Salary",
+                        HeadId = -100,
+                        Amount = salary.Sum(x => x.Amount)
+                    });
                 }
                 else
                 {
@@ -202,11 +228,22 @@ namespace LbI.AccountLedgers
                                   HeadId = g.First().HeadId,
                                   AccountHead = g.First().Name
                               }).ToList();
+
+                    if(input.ChildIds == null || !input.ChildIds.Any())
+                    {
+                        output.AddRange(salary.Select(s => new AccountLedgerSummaryOutputDto()
+                        {
+                            ParentHead = "Salary",
+                            Amount = s.Amount,
+                            HeadId = s.HeadId,
+                            AccountHead = s.Name
+                        }));
+                    }
                 }
 
-                foreach (var item in output)
+                foreach (var item in output.Where(x=> x.ParentHead != "Salary"))
                 {
-                    item.ParentHead = ((ParentAccountHead)item.ParentId).DisplayName();
+                    item.ParentHead = item.ParentId.DisplayName();
                 }
 
                 return output;

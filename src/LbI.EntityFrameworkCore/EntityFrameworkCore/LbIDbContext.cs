@@ -23,7 +23,6 @@ public class LbIDbContext : AbpZeroDbContext<Tenant, Role, User, LbIDbContext>
     public DbSet<Product> Products { get; set; }
     public DbSet<ProductHistory> ProductHistories { get; set; }
     public DbSet<StockPoint> StockPoints { get; set; }
-    public DbSet<DailyCash> DailyCashes { get; set; }
     public DbSet<Purchase> Purchases { get; set; }
     public DbSet<PurchaseDetail> PurchaseDetails { get; set; }
     public DbSet<DuePaymentHistory> DuePaymentHistories { get; set; }
@@ -41,27 +40,11 @@ public class LbIDbContext : AbpZeroDbContext<Tenant, Role, User, LbIDbContext>
     public DbSet<VirtualInventory> VirtualInventories { get; set; }
     public DbSet<VirtualStock> VirtualStocks { get; set; }
     public DbSet<VirtualStockDetail> VirtualStockDetails { get; set; }
-
     public DbSet<SalesOrder> SalesOrders { get; set; }
-
-    public DbSet<Salary> Salaries { get; set; }
-    public DbSet<SalaryAdvance> SalaryAdvances { get; set; }
-    public DbSet<SalaryAdvanceHistory> SalaryAdvanceHistories { get; set; }
     public DbSet<AccountHead> AccountHeads { get; set; }
-    public DbSet<Voucher> Vouchers { get; set; }
-    public DbSet<AdditionalPartiesAdvance> AdditionalPartiesAdvances { get; set; }
-
-    public DbSet<DailyCashIncomeDetail> DailyCashIncomeDetails { get; set; }
-    public DbSet<DailyCashExpenseDetail> DailyCashExpenseDetails { get; set; }
-    public DbSet<DailyCashAdvanceDetail> DailyCashAdvanceDetails { get; set; }
-    public DbSet<DailyCashDayEndDetail> DailyCashDayEndDetails { get; set; }
-
     public DbSet<ManualDailyCash> ManualDailyCashes { get; set; }
     public DbSet<ManualDailyCashIncomeDetail> ManualDailyCashIncomeDetails { get; set; }
     public DbSet<ManualDailyCashExpenseDetail> ManualDailyCashExpenseDetails { get; set; }
-
-    public DbSet<SalaryBreakdown> SalaryBreakdowns { get; set; }
-    public DbSet<SalaryBreakdownDetails> SalaryBreakdownDetails { get; set; }
     public DbSet<CurrentSalary> CurrentSalaries { get; set; }
     public DbSet<CurrentSalaryHistory> CurrentSalaryHistories { get; set; }
     public DbSet<SalaryMaster> SalaryMasters { get; set; }

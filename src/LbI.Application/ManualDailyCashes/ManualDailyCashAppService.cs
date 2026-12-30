@@ -2,7 +2,6 @@
 using Abp.Domain.Repositories;
 using Abp.Domain.Uow;
 using Abp.EntityFrameworkCore.Repositories;
-using LbI.DailyCashes.Dto;
 using LbI.Entities;
 using LbI.ManualDailyCashes.Dto;
 using Microsoft.EntityFrameworkCore;

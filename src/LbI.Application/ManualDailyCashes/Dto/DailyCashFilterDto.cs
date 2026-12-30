@@ -1,7 +1,7 @@
 ﻿using LbI.Common;
 using System;
 
-namespace LbI.DailyCashes.Dto
+namespace LbI.ManualDailyCashes.Dto
 {
     public class DailyCashFilterDto : FilterBaseDto
     {
